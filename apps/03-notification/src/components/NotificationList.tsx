@@ -12,7 +12,7 @@ interface NotificationFormState {
 /** null vs undefined */
 /** undefined - используется с переменной, которой не присвоили значение */
 
-const a; // undefined, значения нет
+/*const a;*/ // undefined, значения нет
 
 /** null - используется с переменной, которой намеренно присвоили значение null */
 

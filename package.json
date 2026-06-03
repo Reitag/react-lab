@@ -11,6 +11,7 @@
     "todo:dev": "npm run dev -w 01-todo",
     "cart:dev": "npm run dev -w 02-cart",
     "notification:dev": "npm run dev -w 03-notification",
+    "favorite:dev": "npm run dev -w 04-favorite",
     "lint": "eslint .",
     "format": "prettier --write ."
   },
