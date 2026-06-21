@@ -5,17 +5,16 @@ import { useState } from 'react';
 export default function App(): React.ReactNode {
   const [visible, setVisible] = useState(false);
 
-  const handleVisibilityFavoritesList = () => {
-    setVisible(!visible);
+  const toggleFavoritesList = () => {
+    setVisible(visible => !visible); // ожидание: true
+    // console.log(visible); // false
   };
 
   return (
     <>
-      <div>
-        <ItemsList />
-      </div>
-      <button onClick={() => handleVisibilityFavoritesList()}>Favorites</button>
-      <div>{visible && <FavoritesList />}</div>
+      <ItemsList />
+      <button onClick={toggleFavoritesList}>Favorites</button>
+      {visible && <FavoritesList />}
     </>
   );
 }

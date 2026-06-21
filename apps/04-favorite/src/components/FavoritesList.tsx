@@ -1,6 +1,6 @@
 import { RootState } from '@/store/store';
 import { useDispatch, useSelector } from 'react-redux';
-import { clear } from '@/features/counter-slice';
+import { clear } from '@/store/slices/counter-slice';
 
 export default function FavoritesList(): React.ReactNode {
   const items = useSelector((state: RootState) => state.favorites.items);

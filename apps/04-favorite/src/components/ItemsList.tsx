@@ -1,8 +1,8 @@
 import { RootState } from '@/store/store';
 import { useDispatch, useSelector } from 'react-redux';
-import { add, remove } from '@/features/counter-slice';
+import { add, Item, remove } from '@/store/slices/counter-slice';
 
-const items = [
+const items: Item[] = [
   { id: '1', title: 'React Basics' },
   { id: '2', title: 'Redux Toolkit Guide' },
   { id: '3', title: 'State Management Patterns' },
@@ -12,8 +12,8 @@ export default function ItemsList(): React.ReactNode {
   const favoriteItems = useSelector((state: RootState) => state.favorites.items);
   const dispatch = useDispatch();
 
-  const checkItemInFavoritesList = (id: string): boolean => {
-    return favoriteItems.some((item) => item.id === id);
+  const isFavorite = (item: Item): boolean => {
+    return favoriteItems.some(({ id }) => id === item.id);
   };
 
   return (
@@ -34,7 +34,7 @@ export default function ItemsList(): React.ReactNode {
             <span>{item.title}</span>
 
             <div style={{ marginLeft: '20px' }}>
-              {checkItemInFavoritesList(item.id) ? (
+              {isFavorite(item) ? (
                 <button onClick={() => dispatch(remove(item.id))}>Remove</button>
               ) : (
                 <button onClick={() => dispatch(add(item))}>Add</button>

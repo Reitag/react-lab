@@ -1,5 +1,5 @@
 import { configureStore } from '@reduxjs/toolkit';
-import favoritesReducer from '@/features/counter-slice';
+import favoritesReducer from '@/store/slices/counter-slice';
 
 export const store = configureStore({
   reducer: {

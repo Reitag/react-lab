@@ -6,7 +6,7 @@ export type Item = {
 };
 
 export interface FavoritesState {
-  items: Array<{ id: string; title: string }>;
+  items: Array<Item>;
 }
 
 const initialState: FavoritesState = {
