@@ -1,19 +1,16 @@
 import { memo } from 'react';
 
-interface InputProps {
+interface InputProps extends React.HTMLProps<HTMLInputElement> {
   addToDo: () => void;
-  setInput: React.Dispatch<React.SetStateAction<string>>;
-  input: string;
 }
 
 export const ToDoInput = memo(function ToDoInput({
   addToDo,
-  setInput,
-  input,
+  ...inputProps
 }: InputProps): React.ReactNode {
   return (
     <>
-      <input placeholder="New todo..." value={input} onChange={(e) => setInput(e.target.value)} />
+      <input {...inputProps} placeholder="New todo..." />
       <button onClick={addToDo}>Add Todo</button>
     </>
   );
