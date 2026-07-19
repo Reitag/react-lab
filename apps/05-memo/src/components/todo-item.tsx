@@ -1,10 +1,8 @@
 import { memo } from 'react';
+import { type Todo } from '../main/app';
 
 interface ItemProps {
-  todo: {
-    id: number;
-    text: string;
-  };
+  todo: Todo;
   deleteTodo: (id: number) => void;
 }
 

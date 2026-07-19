@@ -3,6 +3,11 @@ import { ToDoList } from '@/components/todo-list';
 import { ToDoSearch } from '@/components/todo-search';
 import { useCallback, useMemo, useState } from 'react';
 
+export type Todo = {
+  id: number;
+  text: string;
+};
+
 function generateTodos() {
   return Array.from({ length: 5000 }, (_, index) => ({
     id: index,
@@ -11,7 +16,7 @@ function generateTodos() {
 }
 
 export default function App(): React.ReactNode {
-  const [todos, setTodos] = useState(() => generateTodos());
+  const [todos, setTodos] = useState(generateTodos);
   const [input, setInput] = useState('');
   const [search, setSearch] = useState('');
 
@@ -27,13 +32,13 @@ export default function App(): React.ReactNode {
   }, []);
 
   const filteredTodos = useMemo(() => {
-    return todos.filter((todo) => (search === '' ? true : todo.text.includes(search)));
+    return todos.filter((todo) => todo.text.includes(search));
   }, [todos, search]);
 
   return (
     <div>
-      <ToDoSearch setSearch={setSearch} search={search} />
-      <ToDoInput addToDo={addTodo} setInput={setInput} input={input} />
+      <ToDoSearch value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Test" />
+      <ToDoInput addToDo={addTodo} value={input} onChange={(e) => setInput(e.target.value) } />
       <ToDoList filteredTodos={filteredTodos} deleteTodo={deleteTodo} />
     </div>
   );
